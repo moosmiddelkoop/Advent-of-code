@@ -1,9 +1,5 @@
 # Advent_of_code
 
 **12/2021**
-In September this year I started my coding journey. I thought it would be fun to try to keep up with advent of code this year. 
+In September this year I started my coding journey. Since then, I indulge in some (non-AI-assisted coding fun through keeping up with advent of code (whenever I'm not busy). 
 
-Here are my solutions for Advent of Code 2021. All solutions programmed in python.
-
-**10/2022**
-Advent of code repo: solutions and helper files
