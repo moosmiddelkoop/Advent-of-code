@@ -1,23 +1,24 @@
 ### AOC HELPER FILE
 import time
 
+
 def read_data(filepath):
-    '''
+    """
     turns raw .txt data into list of the lines
-    '''
+    """
     data = []
 
-    with open(filepath, 'r') as f:
+    with open(filepath, "r") as f:
         for line in f:
-            data.append(line.strip('\n'))
+            data.append(line.strip("\n"))
 
     return data
 
 
 def to_ints(data):
-    '''
+    """
     Turns raw data into ints if input is list of ints represented as strings
-    '''
+    """
 
     ints = []
     for line in data:
@@ -25,10 +26,33 @@ def to_ints(data):
 
     return ints
 
-def run(input, part1, part2):
 
+def make_grid(filepath, dictgrid=False, return_shape=False):
+    """
+    turns raw .txt into a 2D grid
+    """
+
+    with open(filepath, "r") as f:
+        # shape = len(f.readline().strip("\n"), len(f))
+
+        if dictgrid:
+            grid = {(x, y): val for y, line in enumerate(f) for x, val in enumerate(line.strip("\n"))}
+            shape = list(grid)[-1]
+            # shape = (shape[0] + 1, shape[1] + 1)
+        else:
+            grid = [[i for i in line.strip("\n")] for line in f]
+            shape = len(grid[0], len(grid))
+            # shape = (shape[0] + 1, shape[1] + 1)
+
+    if return_shape:
+        return grid, shape
+    else:
+        return grid
+
+
+def run(input, part1, part2):
     try:
-        print('Solution to part 1:')
+        print("Solution to part 1:")
 
         start = time.time()
         solution = part1(input)
@@ -40,7 +64,7 @@ def run(input, part1, part2):
         print("There is no function for part 1 yet")
 
     try:
-        print('\nSolution to part 2:')
+        print("\nSolution to part 2:")
 
         start = time.time()
         solution = part2(input)
@@ -51,15 +75,14 @@ def run(input, part1, part2):
     except:
         print("There is no function for part 2 yet")
 
+
 # Implements a stack
 class Stack:
-
     def __init__(self):
         self._data = []
 
     def push(self, element):
         self._data.append(element)
-        return
 
     def pop(self):
         assert self.size() > 0
@@ -73,4 +96,3 @@ class Stack:
 
     def empty(self):
         self._data = []
-        return
